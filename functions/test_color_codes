@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 
-typeset -a colors; colors=(
+local -a colors=(
   base1
   base2
   purple
@@ -18,43 +18,33 @@ typeset -a colors; colors=(
   base3
   base4
 )
+local -i i counter
+local color background
 
-echo "
-┌────┬─────────────┬────┬─────────────┐
-│  0 │ base1       │  1 │ base2       │
-├────┼─────────────┼────┼─────────────┤
-│  2 │ red         │  3 │ purple        │
-├────┼─────────────┼────┼─────────────┤
-│  4 │ yellow      │  5 │ orange      │
-├────┼─────────────┼────┼─────────────┤
-│  6 │ green       │  7 │ chartreuse  │
-├────┼─────────────┼────┼─────────────┤
-│  8 │ cyan        │  9 │ springgreen │
-├────┼─────────────┼────┼─────────────┤
-│ 11 │ blue        │ 12 │ azure       │
-├────┼─────────────┼────┼─────────────┤
-│ 12 │ magenta     │ 13 │ violet      │
-├────┼─────────────┼────┼─────────────┤
-│ 14 │ base3       │ 15 │ base4       │
-└────┴─────────────┴────┴─────────────┘
-"
+print
+print -r -- "┌────┬─────────────┬────┬─────────────┐"
+for (( i = 1; i <= $#colors; i += 2 )); do
+  (( i > 1 )) && print -r -- "├────┼─────────────┼────┼─────────────┤"
+  print -r -- "│ ${(l:2:)$(( i - 1 ))} │ ${(r:11:)colors[i]} │ ${(l:2:)$(( i ))} │ ${(r:11:)colors[i+1]} │"
+done
+print -r -- "└────┴─────────────┴────┴─────────────┘"
 
-echo "
+print "
 Standard 8 colors + 8 bright colors
 "
 
-echo -n '    '
+print -n '    '
 for color in {0..15}; do
-  echo -n '  '${(r:3:: :)color}
+  print -n '  '${(r:3:: :)color}
 done
-echo
+print
 
 counter=0
 for color in $colors; do
-  echo -n "${(l:3:: :)counter} "
+  print -n "${(l:3:: :)counter} "
   counter=$((counter+1))
   for background in $colors; do
-    echo -n -e $c[bg_$background]$c[$color] aY4 $c[reset]
+    print -n -- $c[bg_$background]$c[$color] aY4 $c[reset]
   done
-  echo
+  print
 done

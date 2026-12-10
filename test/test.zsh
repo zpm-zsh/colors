@@ -4,7 +4,7 @@ echo $c[reset] Reset all
 echo $c[default] Default text color $c[reset]
 echo $c[bold] Bold text $c[reset]
 echo $c[dim] Dim text $c[reset] # or $c[faint]
-echo $c[coursive] Coursive text $c[reset] # or $c[italic]
+echo $c[cursive] Cursive text $c[reset] # or $c[italic]
 echo $c[underline] Underlined text $c[reset]
 echo $c[blink] Blink text $c[reset] "<- Blink"
 echo $c[inverse] Inverse text $c[reset] # or $c[reverse]

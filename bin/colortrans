@@ -359,14 +359,40 @@ RGB2SHORT_DICT, SHORT2RGB_DICT = _create_dicts()
 
 #---------------------------------------------------------------------
 
+def _parse_arg(arg):
+    """ Classify a command-line argument.
+    @returns: ('short', '05') for an xterm code in 0-255, or
+              ('rgb', 'aabbcc') for a 3- or 6-digit hex value with optional '#'.
+    @raises ValueError: with a message suitable for the user.
+    >>> _parse_arg('5')
+    ('short', '05')
+    >>> _parse_arg('#FFF')
+    ('rgb', 'ffffff')
+    """
+    if arg.isdecimal() and len(arg) <= 3:
+        if int(arg) > 255:
+            raise ValueError('xterm color code must be in 0-255, got %s' % arg)
+        return 'short', '%02d' % int(arg)
+    hexstr = _strip_hash(arg)
+    if re.fullmatch(r'[0-9a-fA-F]{3}', hexstr):
+        hexstr = ''.join(ch * 2 for ch in hexstr)
+    if not re.fullmatch(r'[0-9a-fA-F]{6}', hexstr):
+        raise ValueError('expected an xterm color code (0-255) or an RGB hex value '
+                         '(fff, #fff, aabbcc, #aabbcc), got %r' % arg)
+    return 'rgb', hexstr.lower()
+
 if __name__ == '__main__':
     import doctest
     doctest.testmod()
     if len(sys.argv) == 1:
         print_all()
         raise SystemExit
-    arg = sys.argv[1]
-    if len(arg) < 4 and int(arg) < 256:
+    try:
+        kind, arg = _parse_arg(sys.argv[1])
+    except ValueError as err:
+        sys.stderr.write('colortrans: %s\n' % err)
+        raise SystemExit(2)
+    if kind == 'short':
         rgb = short2rgb(arg)
         sys.stdout.write('xterm color \033[38;5;%sm%s\033[0m -> RGB exact \033[38;5;%sm%s\033[0m' % (arg, arg, arg, rgb))
         sys.stdout.write("\033[0m\n")

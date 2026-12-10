@@ -31,7 +31,7 @@ echo $c[reset] Reset all
 echo $c[default] Default text color $c[reset]
 echo $c[bold] Bold text $c[reset]
 echo $c[dim] Dim text $c[reset] # or $c[faint]
-echo $c[coursive] Coursive text $c[reset] # or $c[italic]
+echo $c[cursive] Cursive text $c[reset] # or $c[italic]
 echo $c[underline] Underlined text $c[reset]
 echo $c[blink] Blink text $c[reset] "<- Blink"
 echo $c[inverse] Inverse text $c[reset] # or $c[reverse]
@@ -54,11 +54,11 @@ echo $c[bg_orange] Orange background $c[reset]
 
 ## Aviable modificators
 
-* Self-descriptive modificators: `bold`, `dim`, `coursive`, `underline`, `blink`, `inverse`, `hidden`, `strike`, `double_underline`, `overline`
+* Self-descriptive modificators: `bold`, `dim`, `cursive`, `underline`, `blink`, `inverse`, `hidden`, `strike`, `double_underline`, `overline`
 * Base colors: `base1`, `base2`, `base3`, `base4`
 * 6 base colors: `red`, `green`, `blue`, `yellow`, `cyan`, `magenta`
 * 6 additional colors: `orange`, `chartreuse`, `springgreen`, `azure`, `violet`, `purple`
-* 6 base background colors with `bg_` prefix: `bg_red`, `bg_green`, `bg_blue`, `bg_yellow`, `bg_cyan`, `bg_violet`
+* 6 base background colors with `bg_` prefix: `bg_red`, `bg_green`, `bg_blue`, `bg_yellow`, `bg_cyan`, `bg_magenta`
 * 6 additional background colors with `bg_` prefix: `bg_orange`, `bg_chartreuse`, `bg_springgreen`, `bg_azure`, `bg_violet`, `bg_purple`
 
 ## Who we need this?

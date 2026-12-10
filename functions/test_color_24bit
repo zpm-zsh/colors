@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env zsh
 # This file was originally taken from iterm2 https://github.com/gnachman/iTerm2/blob/master/tests/24-bit-color.sh
 #
 #   This file echoes a bunch of 24-bit color codes
@@ -8,93 +8,36 @@
 #   <r> <g> <b> range from 0 to 255 inclusive.
 #   The escape sequence ^[0m returns output to default
 
-setBackgroundColor()
-{
-    #printf '\x1bPtmux;\x1b\x1b[48;2;%s;%s;%sm' $1 $2 $3
-    printf '\x1b[48;2;%s;%s;%sm' $1 $2 $3
-}
+local mode dir
+local -i i r g b h f t q
+local -a up=( {0..127} ) down=( {255..128} )
 
-resetOutput()
-{
-    echo -en "\x1b[0m\n"
-}
-
-# Gives a color $1/255 % along HSV
-# Who knows what happens when $1 is outside 0-255
-# Echoes "$red $green $blue" where
-# $red $green and $blue are integers
-# ranging between 0 and 255 inclusive
-rainbowColor()
-{ 
-    let h=$1/43
-    let f=$1-43*$h
-    let t=$f*255/43
-    let q=255-t
-
-    if [ $h -eq 0 ]
-    then
-        echo "255 $t 0"
-    elif [ $h -eq 1 ]
-    then
-        echo "$q 255 0"
-    elif [ $h -eq 2 ]
-    then
-        echo "0 255 $t"
-    elif [ $h -eq 3 ]
-    then
-        echo "0 $q 255"
-    elif [ $h -eq 4 ]
-    then
-        echo "$t 0 255"
-    elif [ $h -eq 5 ]
-    then
-        echo "255 0 $q"
-    else
-        # execution should never reach here
-        echo "0 0 0"
-    fi
-}
-
-for i in `seq 0 127`; do
-    setBackgroundColor $i 0 0
-    echo -en " "
+for mode in red green blue rainbow; do
+  for dir in up down; do
+    for i in ${(P)dir}; do
+      r=0 g=0 b=0
+      case $mode in
+        red)   r=$i ;;
+        green) g=$i ;;
+        blue)  b=$i ;;
+        rainbow)
+          # Gives a color i/255 % along HSV
+          h=$(( i / 43 ))
+          f=$(( i - 43 * h ))
+          t=$(( f * 255 / 43 ))
+          q=$(( 255 - t ))
+          case $h in
+            0) r=255; g=$t;  b=0 ;;
+            1) r=$q;  g=255; b=0 ;;
+            2) r=0;   g=255; b=$t ;;
+            3) r=0;   g=$q;  b=255 ;;
+            4) r=$t;  g=0;   b=255 ;;
+            5) r=255; g=0;   b=$q ;;
+          esac
+          ;;
+      esac
+      print -rn -- $'\e[48;2;'"$r;$g;${b}m "
+    done
+    print -r -- $'\e[0m'
+  done
 done
-resetOutput
-for i in `seq 255 -1 128`; do
-    setBackgroundColor $i 0 0
-    echo -en " "
-done
-resetOutput
-
-for i in `seq 0 127`; do
-    setBackgroundColor 0 $i 0
-    echo -n " "
-done
-resetOutput
-for i in `seq 255 -1 128`; do
-    setBackgroundColor 0 $i 0
-    echo -n " "
-done
-resetOutput
-
-for i in `seq 0 127`; do
-    setBackgroundColor 0 0 $i
-    echo -n " "
-done
-resetOutput
-for i in `seq 255 -1 128`; do
-    setBackgroundColor 0 0 $i
-    echo -n " "
-done
-resetOutput
-
-for i in `seq 0 127`; do
-    setBackgroundColor `rainbowColor $i`
-    echo -n " "
-done
-resetOutput
-for i in `seq 255 -1 128`; do
-    setBackgroundColor `rainbowColor $i`
-    echo -n " "
-done
-resetOutput
